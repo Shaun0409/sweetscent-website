@@ -606,6 +606,7 @@ function openProductModal(product) {
         <div class="modal-product-image-wrapper">
             <img src="${defaultSize.image}" alt="${product.name}" class="modal-product-image" id="modalProductImage" onerror="this.style.display='none'">
         </div>
+        <div class="modal-details">
         <h2 class="modal-product-name">${product.name}</h2>
         <p class="modal-product-inspired">Inspired by: ${product.inspired}</p>
         <p class="modal-product-description">${product.description}</p>
@@ -668,6 +669,7 @@ function openProductModal(product) {
             <a href="#" class="btn-whatsapp modal-whatsapp-btn" id="modalWhatsAppBtn" style="flex:1; min-width:140px; justify-content:center; text-decoration:none;">
                 <i class="fab fa-whatsapp"></i> Order Now
             </a>
+        </div>
         </div>
     `;
     
@@ -1533,9 +1535,9 @@ function setupPromoCodeButton() {
     }
 }
 
-// ============================================
+// =========================================
 // INITIALIZE
-// ============================================
+// =========================================
 
 document.addEventListener('DOMContentLoaded', function() {
     loadProducts();
