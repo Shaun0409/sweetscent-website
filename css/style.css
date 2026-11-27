@@ -3213,15 +3213,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
         padding: 15px 15px 12px;
         justify-content: center;
     }
-    .modal-content {
-        grid-template-columns: 1fr;
-        gap: 8px;
-        max-width: 600px;
-    }
-    .modal-details { text-align: center; }
-    .modal-details .modal-size-buttons,
-    .modal-details .modal-quantity-selector { justify-content: center; }
-    .modal-product-image { max-width: 90px; max-height: none; }
+
     .modal-product-name { font-size: 1.1rem; }
     .modal-product-inspired { font-size: 0.7rem; }
     .modal-product-description {
@@ -3683,4 +3675,40 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
         font-size: 1rem;
         padding: 6px 0;
     }
+}
+
+/* ===== PRODUCT MODAL: small screens ===== */
+/* Narrow portrait screens: stack, but give the bottle a much bigger image */
+@media (max-width: 700px) {
+    .modal-content {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        max-width: 520px;
+    }
+    .modal-details { text-align: center; }
+    .modal-details .modal-size-buttons,
+    .modal-details .modal-quantity-selector { justify-content: center; }
+    .modal-product-image-wrapper { height: 34vh; }
+    .modal-product-image {
+        width: auto;
+        max-width: 80%;
+        height: 100%;
+        max-height: none;
+        object-fit: contain;
+    }
+}
+
+/* Phones turned sideways: keep image left, details right, tighter spacing */
+@media (max-height: 520px) and (orientation: landscape) {
+    .modal-container { padding: 10px 20px; }
+    .modal-content {
+        grid-template-columns: 1fr 1.3fr;
+        gap: 20px;
+        max-width: 100%;
+    }
+    .modal-product-image-wrapper { height: auto; }
+    .modal-product-image { width: auto; max-width: 100%; height: auto; max-height: 85vh; }
+    .modal-details { text-align: left; }
+    .modal-details .modal-size-buttons,
+    .modal-details .modal-quantity-selector { justify-content: flex-start; }
 }
